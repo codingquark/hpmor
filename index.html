@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB" data-paper="ivory">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#071527">
+<meta name="description" content="Harry Potter and the Methods of Rationality by Eliezer Yudkowsky. A free, unofficial illustrated fan edition in six books.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://codingquark.com/hpmor/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HPMOR · The Silver Edition</title>
+<link rel="icon" href="icon192.png">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<main id="desk" class="in-cover">
+  <section id="book" aria-label="Reading page" inert>
+    <div id="crease"></div>
+    <button class="assist" data-go="prev">Previous page</button>
+    <button class="assist" data-go="bars">Show or hide reading tools</button>
+    <header id="top">
+      <div class="bar tools">
+        <button class="tool" data-go="contents" aria-label="Contents" title="Contents (C)" data-ico="contents"></button>
+        <button class="tool" data-go="sky" aria-label="Star atlas" title="Star atlas" data-ico="stars"></button>
+        <button class="tool" data-go="search" aria-label="Search the book" title="Search (⌘F)" data-ico="search"></button>
+        <button class="tool" id="magicMenu" data-go="magic" aria-label="Living pages" title="Living pages (M)" data-ico="quill"></button>
+      </div>
+      <button class="running" data-go="chapter" aria-label="Chapter details"><span id="running"></span></button>
+      <div class="bar tools">
+        <button class="tool" data-go="type" aria-label="Reading preferences" title="Reading preferences"><span class="aa">Aa</span></button>
+        <button class="tool" data-go="journal" aria-label="Your notebook" title="Notebook &amp; letters" data-ico="journal"></button>
+        <button class="tool" id="flag" data-go="flag" aria-label="Bookmark" title="Bookmark (B)" data-ico="flag"></button>
+      </div>
+    </header>
+    <div id="traces" aria-hidden="true"></div>
+    <div id="wakes" aria-hidden="true"></div>
+    <div id="glow" aria-hidden="true" hidden></div>
+    <button id="darken" data-go="nox" aria-label="Nox. Extinguish the light." hidden>Nox</button>
+    <div id="window"><article id="leaves" aria-label="Chapter text"></article></div>
+    <div id="margin" aria-label="Margin notes"></div>
+    <div id="dogear"></div>
+    <footer id="foot">
+      <div class="bar left"><button class="tool" data-go="prev" aria-label="Previous" data-ico="left"></button><button id="back" data-go="back" hidden></button></div>
+      <button id="locate" data-go="location" aria-label="Page position"><span id="folio"></span></button>
+      <div class="bar right"><button id="time" class="sm" data-go="chapter"></button><button class="tool" data-go="next" aria-label="Next" data-ico="right"></button></div>
+    </footer>
+    <button class="assist" data-go="next">Next page</button>
+    <button id="arrival" data-go="inbox" hidden aria-label="Open a letter from yourself"></button>
+    <div id="first-hint" hidden>Tap either side to turn the page. Tap the centre for tools.</div>
+  </section>
+  <button id="cover" data-go="open" aria-label="Open Harry Potter and the Methods of Rationality">
+    <span class="cloth">
+      <img src="prints/threshold.webp" alt="" class="cover-engraving" fetchpriority="high">
+      <span class="title">
+        <span class="hp">Harry Potter</span>
+        <span class="and"><i></i>and the<i></i></span>
+        <span class="methods">Methods <em>of</em></span>
+        <span class="rationality">Rationality</span>
+        <span class="ornament"><i></i><span>✦</span><i></i></span>
+        <span class="by">Eliezer Yudkowsky</span>
+      </span>
+      <span class="seal"></span>
+    </span>
+    <span class="open-line"><span class="imprint">The Silver Edition</span><span class="open-book">Open the book</span></span>
+  </button>
+  <div id="pencil" hidden aria-label="Selection actions"></div>
+</main>
+<dialog id="sheet" aria-labelledby="panelTitle"><div id="panel"></div></dialog>
+<div id="notices" role="status" aria-live="polite" popover="manual"></div>
+<div id="say" class="sr" aria-live="polite"></div>
+<input type="file" hidden id="recover" accept=".json,application/json">
+<script src="cover.js"></script>
+<noscript>This interactive book requires JavaScript.</noscript>
+</body>
+</html>
