@@ -44,6 +44,7 @@
     <div id="window"><article id="leaves" aria-label="Chapter text"></article></div>
     <div id="margin" aria-label="Margin notes"></div>
     <div id="dogear"></div>
+    <button id="mapCorner" data-go="companion" aria-label="Open the Map in the margin" title="Open the Map" hidden></button>
     <footer id="foot">
       <div class="bar left"><button class="tool" data-go="prev" aria-label="Previous" data-ico="left"></button><button id="back" data-go="back" hidden></button></div>
       <button id="locate" data-go="location" aria-label="Page position"><span id="folio"></span></button>
@@ -51,9 +52,14 @@
     </footer>
     <button class="assist" data-go="next">Next page</button>
     <button id="arrival" data-go="inbox" hidden aria-label="Open a letter from yourself"></button>
-    <div id="first-hint" hidden>Tap either side to turn the page. Tap the centre for tools.</div>
+    <div id="first-hint" hidden>
+      <span class="page-cue"><span class="tap">Tap</span><span class="click">Click</span> <span class="either">either edge</span><span class="edges">edges</span> to turn pages</span>
+      <span class="scroll-cue">Scrolling</span>
+      <span aria-hidden="true">·</span>
+      <button type="button">Scroll instead</button>
+    </div>
   </section>
-  <button id="cover" data-go="open" aria-label="Open Harry Potter and the Methods of Rationality">
+  <button id="cover" aria-describedby="edition-intro" data-go="open" aria-label="Open Harry Potter and the Methods of Rationality">
     <span class="cloth">
       <img src="prints/threshold.webp" alt="" class="cover-engraving" fetchpriority="high">
       <span class="title">
@@ -66,7 +72,12 @@
       </span>
       <span class="seal"></span>
     </span>
-    <span class="open-line"><span class="imprint">The Silver Edition</span><span class="open-book">Open the book</span></span>
+    <span class="open-line">
+      <span class="imprint">The Silver Edition</span>
+      <span id="edition-intro">An illustrated edition with rooms to explore, letters to open and a map that writes back.</span>
+      <span id="cover-hint" hidden><span class="tap">Tap</span><span class="click">Click</span> an underlined word or the picture above a chapter title.</span>
+      <span class="open-book">Open the book</span>
+    </span>
   </button>
   <div id="pencil" hidden aria-label="Selection actions"></div>
 </main>

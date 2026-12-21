@@ -2,6 +2,13 @@
 ;(()=>{
   const cover=document.querySelector('#cover')
   const label=cover.querySelector('.open-book')
+  const hint=cover.querySelector('#cover-hint')
+  let returning=false
+  try{returning=!!JSON.parse(localStorage.getItem('hpmor.silver.v1'))?.started}catch{}
+  if(!returning){
+    hint.hidden=false
+    cover.setAttribute('aria-describedby','edition-intro cover-hint')
+  }
   const loaded=new Map()
   function load(path){
     if(!loaded.has(path))loaded.set(path,new Promise((ok,fail)=>{
@@ -22,6 +29,8 @@
       await Promise.all([load('book.js'),load('three.min.js')])
       await load('reader.js')
       await window.silverReady
+      hint.remove()
+      cover.setAttribute('aria-describedby','edition-intro')
       cover.removeEventListener('click',open)
     }catch{
       label.textContent='Check your connection · Retry'
@@ -31,7 +40,7 @@
     }
   }
   cover.addEventListener('click',open)
-  try{if(JSON.parse(localStorage.getItem('hpmor.silver.v1'))?.started)open()}catch{}
+  if(returning)open()
   if('serviceWorker' in navigator){
     window.silverWorker=navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
       .then(()=>navigator.serviceWorker.ready).catch(()=>null)
